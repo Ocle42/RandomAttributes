@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "#minecraft:pickaxes", "required": false },
+    { "id": "#minecraft:shovels", "required": false },
+    { "id": "#minecraft:hoes", "required": false },
+    { "id": "#c:pickaxes", "required": false },
+    { "id": "#c:shovels", "required": false },
+    { "id": "#c:hoes", "required": false },
+    { "id": "#c:tools", "required": false }
+  ]
+}

@@ -1,0 +1,15 @@
+* text=auto
+*.gradle text eol=lf
+*.java text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.properties text eol=lf
+*.ps1 text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+*.jar binary
+*.png binary
+src/generated/**/.cache/cache text eol=lf
+src/generated/**/*.json text eol=lf
