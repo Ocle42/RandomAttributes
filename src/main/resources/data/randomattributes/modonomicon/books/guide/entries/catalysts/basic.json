@@ -1,0 +1,11 @@
+{
+  "category": "randomattributes:catalysts",
+  "icon": "minecraft:magma_cream",
+  "name": "book.randomattributes.guide.entry.basic_catalysts.name",
+  "description": "book.randomattributes.guide.entry.basic_catalysts.desc",
+  "x": 0, "y": 0, "sort_number": 0,
+  "pages": [
+    {"type": "modonomicon:text", "text": "book.randomattributes.guide.page.basic.1"},
+    {"type": "modonomicon:text", "text": "book.randomattributes.guide.page.basic.2"}
+  ]
+}

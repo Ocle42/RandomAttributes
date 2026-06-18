@@ -1,0 +1,10 @@
+{
+  "category": "randomattributes:experimental",
+  "icon": "minecraft:command_block",
+  "name": "book.randomattributes.guide.entry.experimental_overview.name",
+  "description": "book.randomattributes.guide.entry.experimental_overview.desc",
+  "x": 0, "y": 0, "sort_number": 0,
+  "pages": [
+    {"type": "modonomicon:text", "text": "book.randomattributes.guide.page.exp_overview.1"}
+  ]
+}
