@@ -121,8 +121,8 @@ curseforge {
 
     project {
         id = '1341122'
-        changelogType = 'markdown'
-        changelog = file('changelog.md')
+        changelogType = 'text'
+        changelog = "Random Attributes ${mod_version} for Minecraft 1.20.1 (Forge)."
         releaseType = 'release'
 
         addGameVersion '1.20.1'
