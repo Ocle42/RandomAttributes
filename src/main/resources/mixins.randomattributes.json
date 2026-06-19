@@ -4,13 +4,15 @@
   "package": "com.ocle_42.randomattribute.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "randomattributes.refmap.json",
+  "plugin": "com.ocle_42.randomattribute.mixin.RandomAttributesMixinPlugin",
   "mixins": [
     "CraftingMenuMixin",
     "ItemStackMixin",
     "SmithingMenuMixin"
   ],
   "client": [
-    "SmithingScreenMixin"
+    "SmithingScreenMixin",
+    "DefaultStylesMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -122,25 +122,6 @@ public class RandomAttributeUtil {
         }
     }
 
-    public static ItemStack createGuideBook() {
-        Item modonomiconItem = ForgeRegistries.ITEMS.getValue(location("modonomicon", "modonomicon"));
-        if (modonomiconItem != null && modonomiconItem != Items.AIR) {
-            ItemStack book = new ItemStack(modonomiconItem);
-            CompoundTag tag = book.getOrCreateTag();
-            tag.putString("modonomicon:book_id", "randomattributes:guide");
-            return book;
-        } else {
-            ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
-            CompoundTag tag = book.getOrCreateTag();
-            tag.putString("title", "Random Attributes");
-            tag.putString("author", "Ocle_42");
-            ListTag pages = new ListTag();
-            pages.add(net.minecraft.nbt.StringTag.valueOf(Component.Serializer.toJson(Component.literal("Install Modonomicon to view the full guide."))));
-            tag.put("pages", pages);
-            return book;
-        }
-    }
-
     @SubscribeEvent
     public static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
         Player player = event.getEntity();
@@ -153,14 +134,6 @@ public class RandomAttributeUtil {
         } else {
             persistentNBT = new CompoundTag();
             data.put(Player.PERSISTED_NBT_TAG, persistentNBT);
-        }
-
-        if (!persistentNBT.getBoolean("GivenAttributeGuide")) {
-            ItemStack book = createGuideBook();
-            if (!player.getInventory().add(book)) {
-                player.drop(book, false);
-            }
-            persistentNBT.putBoolean("GivenAttributeGuide", true);
         }
 
         if (!persistentNBT.getBoolean("RandomAttributesWelcomed")) {
@@ -185,17 +158,6 @@ public class RandomAttributeUtil {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
 
         dispatcher.register(Commands.literal("randomattributes")
-                .then(Commands.literal("guide")
-                        .executes(context -> {
-                            if (context.getSource().getEntity() instanceof Player player) {
-                                ItemStack book = createGuideBook();
-                                if (!player.getInventory().add(book)) player.drop(book, false);
-                                context.getSource().sendSuccess(() -> Component.translatable("command.randomattributes.guide_given"), false);
-                                return 1;
-                            }
-                            return 0;
-                        })
-                )
                 .then(Commands.literal("add")
                         .requires(source -> source.hasPermission(2))
                         .then(Commands.argument("attribute", ResourceLocationArgument.id())

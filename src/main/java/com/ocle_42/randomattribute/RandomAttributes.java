@@ -48,10 +48,6 @@ public class RandomAttributes {
         }
     }
 
-    public static ItemStack createGuideBook() {
-        return RandomAttributeUtil.createGuideBook();
-    }
-
     public static boolean shouldShowExclusiveRainbowGlint(ItemStack stack) {
         return RandomAttributeUtil.shouldShowExclusiveRainbowGlint(stack);
     }

@@ -65,12 +65,7 @@ mixin {
 }
 
 repositories {
-    maven {
-        url "https://dl.cloudsmith.io/public/klikli-dev/mods/maven/"
-        content {
-            includeGroup "com.klikli_dev"
-        }
-    }
+    mavenCentral()
     maven {
         url "https://cursemaven.com"
         content {
@@ -88,14 +83,15 @@ dependencies {
 
     implementation fg.deobf("curse.maven:oclelib-1478945:7767663")
 
-    implementation fg.deobf("com.klikli_dev:modonomicon-1.20.1-forge:1.79.0")
-
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:15.3.0.4")
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.3.0.4")
     runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:15.3.0.4")
 
     compileOnly fg.deobf("curse.maven:just-enough-resources-jer-240630:5057220")
     runtimeOnly fg.deobf("curse.maven:just-enough-resources-jer-240630:5057220")
+
+    compileOnly fg.deobf("org.appliedenergistics:guideme:20.1.15")
+    runtimeOnly fg.deobf("org.appliedenergistics:guideme:20.1.15")
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }

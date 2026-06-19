@@ -10,6 +10,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
@@ -19,6 +20,7 @@ public final class RandomAttributesKeyMappings {
     public static final String CATEGORY = "key.categories.randomattributes";
 
     public static KeyMapping REVEAL_ATTRIBUTES;
+    public static KeyMapping OPEN_GUIDE;
 
     private RandomAttributesKeyMappings() {
     }
@@ -33,6 +35,18 @@ public final class RandomAttributesKeyMappings {
                 CATEGORY
         );
         event.register(REVEAL_ATTRIBUTES);
+
+        // The guide key only makes sense when GuideME is installed.
+        if (ModList.get().isLoaded("guideme")) {
+            OPEN_GUIDE = new KeyMapping(
+                    "key.randomattributes.open_guide",
+                    KeyConflictContext.GUI,
+                    InputConstants.Type.KEYSYM,
+                    GLFW.GLFW_KEY_G,
+                    CATEGORY
+            );
+            event.register(OPEN_GUIDE);
+        }
     }
 
     public static boolean isRevealKeyDown() {

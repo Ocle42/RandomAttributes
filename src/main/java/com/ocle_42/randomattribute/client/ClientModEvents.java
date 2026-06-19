@@ -1,5 +1,6 @@
 package com.ocle_42.randomattribute.client;
 
+import com.ocle_42.randomattribute.compat.RandomAttributesGuideIntegration;
 import com.ocle_42.randomattribute.compat.RandomAttributesJerIntegration;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.client.event.RegisterItemDecorationsEvent;
@@ -26,6 +27,9 @@ public final class ClientModEvents {
     private static void onClientSetup(FMLClientSetupEvent event) {
         if (ModList.get().isLoaded("jeresources")) {
             event.enqueueWork(RandomAttributesJerIntegration::register);
+        }
+        if (ModList.get().isLoaded("guideme")) {
+            event.enqueueWork(RandomAttributesGuideIntegration::register);
         }
     }
 }

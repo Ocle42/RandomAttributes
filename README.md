@@ -71,4 +71,4 @@ The jar is written to `build/libs`.
 
 ## License
 
-All Rights Reserved. See `LICENSE.txt`.
+All Rights Reserved. See `LICENSE`.
