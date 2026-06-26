@@ -36,7 +36,6 @@ public final class RandomAttributesKeyMappings {
         );
         event.register(REVEAL_ATTRIBUTES);
 
-        // The guide key only makes sense when GuideME is installed.
         if (ModList.get().isLoaded("guideme")) {
             OPEN_GUIDE = new KeyMapping(
                     "key.randomattributes.open_guide",

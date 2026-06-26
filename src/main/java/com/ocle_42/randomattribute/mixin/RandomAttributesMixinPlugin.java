@@ -8,10 +8,6 @@ import org.spongepowered.asm.service.MixinService;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Lets mixins that target optional mods (GuideME) be skipped when that mod is absent, so the mod
- * never crashes without its optional dependencies.
- */
 public class RandomAttributesMixinPlugin implements IMixinConfigPlugin {
 
     @Override

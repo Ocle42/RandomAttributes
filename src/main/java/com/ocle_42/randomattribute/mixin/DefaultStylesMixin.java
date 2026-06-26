@@ -14,11 +14,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * GuideME renders its body text with the thin unicode font and no shadow. This swaps the base and
- * body styles to the standard Minecraft font with a drop shadow so the guide matches the rest of the
- * game UI. Only applied when GuideME is installed (see {@link RandomAttributesMixinPlugin}).
- */
 @Mixin(targets = "guideme.document.DefaultStyles", remap = false)
 public class DefaultStylesMixin {
 

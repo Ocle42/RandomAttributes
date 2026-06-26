@@ -1,4 +1,24 @@
 {
   "type": "randomattributes:randomize_loot",
-  "conditions": []
+  "conditions": [],
+  "default_chest_chance": 0.0,
+  "template_chances": {
+    "minecraft:chests/simple_dungeon": 0.02,
+    "minecraft:chests/igloo_chest": 0.02,
+    "minecraft:chests/desert_pyramid": 0.03,
+    "minecraft:chests/jungle_temple": 0.03,
+    "minecraft:chests/ruined_portal": 0.03,
+    "minecraft:chests/buried_treasure": 0.04,
+    "minecraft:chests/pillager_outpost": 0.04,
+    "minecraft:chests/stronghold_corridor": 0.05,
+    "minecraft:chests/stronghold_crossing": 0.05,
+    "minecraft:chests/nether_bridge": 0.05,
+    "minecraft:chests/bastion_other": 0.06,
+    "minecraft:chests/bastion_bridge": 0.06,
+    "minecraft:chests/bastion_hoglin_stable": 0.07,
+    "minecraft:chests/stronghold_library": 0.08,
+    "minecraft:chests/bastion_treasure": 0.10,
+    "minecraft:chests/woodland_mansion": 0.10,
+    "minecraft:chests/ancient_city": 0.12
+  }
 }

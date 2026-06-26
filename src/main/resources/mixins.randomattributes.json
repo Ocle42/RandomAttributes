@@ -12,7 +12,8 @@
   ],
   "client": [
     "SmithingScreenMixin",
-    "DefaultStylesMixin"
+    "DefaultStylesMixin",
+    "ItemRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

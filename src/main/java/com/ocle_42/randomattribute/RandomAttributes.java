@@ -43,7 +43,7 @@ public class RandomAttributes {
     }
 
     private void addCreative(net.minecraftforge.event.BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == net.minecraft.world.item.CreativeModeTabs.INGREDIENTS) {
+        if (event.getTabKey() == net.minecraft.world.item.CreativeModeTabs.INGREDIENTS && REFORGE_TEMPLATE.isPresent()) {
             event.accept(REFORGE_TEMPLATE.get());
         }
     }

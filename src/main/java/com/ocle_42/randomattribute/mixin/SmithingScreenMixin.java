@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @SuppressWarnings({"all", "null", "unchecked"})
 @Mixin(SmithingScreen.class)
 public abstract class SmithingScreenMixin extends ItemCombinerScreen<SmithingMenu> {
-    
+
     public SmithingScreenMixin(SmithingMenu pMenu, Inventory pPlayerInventory, Component pTitle, ResourceLocation pMenuResource) {
         super(pMenu, pPlayerInventory, pTitle, pMenuResource);
     }
@@ -31,15 +31,15 @@ public abstract class SmithingScreenMixin extends ItemCombinerScreen<SmithingMen
                 int cost = tag.getInt("RandomAttributes_XP_Cost");
                 if (cost > 0) {
                     Player player = this.minecraft.player;
-                    int color = 8453920; // Ð—ÐµÐ»ÐµÐ½Ñ‹Ð¹ Ñ†Ð²ÐµÑ‚
+                    int color = 8453920;
                     if (player != null && !player.getAbilities().instabuild && player.experienceLevel < cost) {
-                        color = 16736352; // ÐšÑ€Ð°ÑÐ½Ñ‹Ð¹ Ñ†Ð²ÐµÑ‚, ÐµÑÐ»Ð¸ Ð½Ðµ Ñ…Ð²Ð°Ñ‚Ð°ÐµÑ‚ Ð¾Ð¿Ñ‹Ñ‚Ð°
+                        color = 16736352;
                     }
                     Component text = Component.translatable("container.repair.cost", cost);
                     int textWidth = this.font.width(text);
-                    int drawX = this.leftPos + (this.imageWidth - textWidth) / 2 + 24; 
-                    int drawY = this.topPos + 69; 
-                    
+                    int drawX = this.leftPos + (this.imageWidth - textWidth) / 2 + 24;
+                    int drawY = this.topPos + 69;
+
                     pGuiGraphics.fill(drawX - 2, drawY - 2, drawX + textWidth + 2, drawY + 10, 1325400064);
                     pGuiGraphics.drawString(this.font, text, drawX, drawY, color);
                 }
@@ -54,9 +54,8 @@ public abstract class SmithingScreenMixin extends ItemCombinerScreen<SmithingMen
     private void randomattributes$hideArmorStand(GuiGraphics pGuiGraphics, int pX, int pY, int pScale, org.joml.Quaternionf pPose, org.joml.Quaternionf pCameraOrientation, net.minecraft.world.entity.LivingEntity pEntity) {
         ItemStack template = this.menu.getSlot(0).getItem();
         if (template.getItem() == com.ocle_42.randomattribute.util.RandomAttributeUtil.REFORGE_TEMPLATE.get()) {
-            return; // Ð¡ÐºÑ€Ñ‹Ð²Ð°ÐµÐ¼ ÑÑ‚Ð¾Ð¹ÐºÑƒ Ð´Ð»Ñ Ð±Ñ€Ð¾Ð½Ð¸, ÐµÑÐ»Ð¸ Ð²ÑÑ‚Ð°Ð²Ð»ÐµÐ½ Ð½Ð°Ñˆ ÐºÑƒÐ·Ð½ÐµÑ‡Ð½Ñ‹Ð¹ ÑˆÐ°Ð±Ð»Ð¾Ð½
+            return;
         }
-        // Ð•ÑÐ»Ð¸ Ð²ÑÑ‚Ð°Ð²Ð»ÐµÐ½ Ð¾Ð±Ñ‹Ñ‡Ð½Ñ‹Ð¹ ÑˆÐ°Ð±Ð»Ð¾Ð½ Ð¸Ð»Ð¸ Ð¿ÑƒÑÑ‚Ð¾ â€” Ñ€Ð¸ÑÑƒÐµÐ¼ ÑÑ‚Ð¾Ð¹ÐºÑƒ ÐºÐ°Ðº Ð¾Ð±Ñ‹Ñ‡Ð½Ð¾
         net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(pGuiGraphics, pX, pY, pScale, pPose, pCameraOrientation, pEntity);
     }
 }

@@ -7,11 +7,11 @@
         {
           "type": "minecraft:item",
           "name": "randomattributes:reforge_template",
-          "weight": 15
+          "weight": 80
         },
         {
           "type": "minecraft:empty",
-          "weight": 985
+          "weight": 920
         }
       ]
     }

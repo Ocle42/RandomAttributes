@@ -378,12 +378,10 @@ public class AttributeEffectsHandler {
                 if (player.getAttribute(ModAttributes.PROJECTILE_SPEED.get()) != null && !arrow.getPersistentData().getBoolean("RandomAttributes_SpeedScaled")) {
                     double projSpeed = norm(ModAttributes.PROJECTILE_SPEED.get(), player.getAttributeValue(ModAttributes.PROJECTILE_SPEED.get()));
                     if (projSpeed != 0) {
-                        // Ð¡Ð¼ÑÐ³Ñ‡Ð°ÐµÐ¼ ÑˆÑ‚Ñ€Ð°Ñ„ Ð·Ð° Ð¿Ñ€Ð¾ÐºÐ»ÑÑ‚Ð¸Ðµ: Ð¼Ð°ÐºÑÐ¸Ð¼Ð°Ð»ÑŒÐ½Ð¾Ðµ Ð·Ð°Ð¼ÐµÐ´Ð»ÐµÐ½Ð¸Ðµ -60% (Ð¼Ð½Ð¾Ð¶Ð¸Ñ‚ÐµÐ»ÑŒ 0.4), Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð»ÑƒÐº Ð¾ÑÑ‚Ð°Ð²Ð°Ð»ÑÑ Ð¸Ð³Ñ€Ð°Ð±ÐµÐ»ÑŒÐ½Ñ‹Ð¼
                         double multiplier = projSpeed > 0 ? (1.0 + projSpeed) : Math.max(0.4, 1.0 - (Math.abs(projSpeed) * 0.6));
                         arrow.setDeltaMovement(arrow.getDeltaMovement().scale(multiplier));
-                        arrow.hasImpulse = true; // Ð—Ð°ÑÑ‚Ð°Ð²Ð»ÑÐµÐ¼ ÑÐµÑ€Ð²ÐµÑ€ Ð¼Ð³Ð½Ð¾Ð²ÐµÐ½Ð½Ð¾ Ð¾Ð±Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ ÑÐºÐ¾Ñ€Ð¾ÑÑ‚ÑŒ Ð½Ð° ÐºÐ»Ð¸ÐµÐ½Ñ‚Ðµ!
+                        arrow.hasImpulse = true;
                         
-                        // Ð‘Ð°Ð»Ð°Ð½ÑÐ¸Ñ€ÑƒÐµÐ¼ Ð±Ð°Ð·Ð¾Ð²Ñ‹Ð¹ ÑƒÑ€Ð¾Ð½, Ñ‡Ñ‚Ð¾Ð±Ñ‹ ÑÐºÐ¾Ñ€Ð¾ÑÑ‚ÑŒ Ð½Ðµ Ð´Ð°Ð²Ð°Ð»Ð° Ð±Ð¾Ð½ÑƒÑ Ðº ÑƒÑ€Ð¾Ð½Ñƒ
                         arrow.setBaseDamage(arrow.getBaseDamage() / multiplier);
                     }
                     arrow.getPersistentData().putBoolean("RandomAttributes_SpeedScaled", true);

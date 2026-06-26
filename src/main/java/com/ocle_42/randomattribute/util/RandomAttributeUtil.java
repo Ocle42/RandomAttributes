@@ -1328,13 +1328,13 @@ public class RandomAttributeUtil {
             return 4; 
         } else if (item instanceof ArmorItem armor) {
             float toughness = armor.getMaterial().getToughness();
-            if (toughness >= 3.0f) return 4; // Незерит и сильная модовая броня
-            if (toughness > 0.0f) return 3; // Алмаз
+            if (toughness >= 3.0f) return 4;
+            if (toughness > 0.0f) return 3;
             
             int maxDam = stack.getMaxDamage();
             if (maxDam > 0) {
-                if (maxDam < 120) return 1; // Кожа, Золото
-                if (maxDam < 300) return 2; // Кольчуга, Железо
+                if (maxDam < 120) return 1;
+                if (maxDam < 300) return 2;
                 return 3;
             }
             return 2;
@@ -1346,7 +1346,7 @@ public class RandomAttributeUtil {
         if (rarity == net.minecraft.world.item.Rarity.EPIC) return 4;
         else if (rarity == net.minecraft.world.item.Rarity.RARE) return 3;
 
-        return 3; // Луки, Арбалеты, Щиты и нестандартное оружие
+        return 3;
     }
 
     private static int estimateTierLevel(Tier tier) {
@@ -1386,27 +1386,36 @@ public class RandomAttributeUtil {
                 ResourceLocation enchRl = ForgeRegistries.ENCHANTMENTS.getKey(entry.getKey());
                 if (enchRl != null && enchRl.getPath().equals("mending")) hasMending = true;
             }
-            enchantPenalty += (totalEnchantLevels * 0.05); // +5% за уровень чар
-            if (hasMending) enchantPenalty += 0.20; // +20% за Починку
+            enchantPenalty += (totalEnchantLevels * 0.05);
+            if (hasMending) enchantPenalty += 0.20;
         }
         return (int) (base * slotPenalty * enchantPenalty * Math.pow(1.15, currentLevel));
     }
 
     public static class RandomizeLootModifier extends net.minecraftforge.common.loot.LootModifier {
         public static final com.mojang.serialization.Codec<RandomizeLootModifier> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.create(inst ->
-            codecStart(inst).apply(inst, RandomizeLootModifier::new)
+            codecStart(inst)
+                .and(com.mojang.serialization.Codec.unboundedMap(com.mojang.serialization.Codec.STRING, com.mojang.serialization.Codec.DOUBLE).optionalFieldOf("template_chances", java.util.Map.of()).forGetter(m -> m.templateChances))
+                .and(com.mojang.serialization.Codec.DOUBLE.optionalFieldOf("default_chest_chance", 0.0).forGetter(m -> m.defaultChestChance))
+                .apply(inst, (conditions, chances, defaultChance) -> new RandomizeLootModifier(conditions, chances, defaultChance))
         );
-        public RandomizeLootModifier(net.minecraft.world.level.storage.loot.predicates.LootItemCondition[] conditionsIn) { super(conditionsIn); }
+        private final java.util.Map<String, Double> templateChances;
+        private final double defaultChestChance;
+        public RandomizeLootModifier(net.minecraft.world.level.storage.loot.predicates.LootItemCondition[] conditionsIn, java.util.Map<String, Double> templateChances, double defaultChestChance) {
+            super(conditionsIn);
+            this.templateChances = templateChances;
+            this.defaultChestChance = defaultChestChance;
+        }
         @Override
         protected it.unimi.dsi.fastutil.objects.ObjectArrayList<ItemStack> doApply(it.unimi.dsi.fastutil.objects.ObjectArrayList<ItemStack> generatedLoot, net.minecraft.world.level.storage.loot.LootContext context) {
             if (context.hasParam(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN) && !context.hasParam(net.minecraft.world.level.storage.loot.parameters.LootContextParams.DAMAGE_SOURCE)) {
                 ResourceLocation queriedLootTableId = context.getQueriedLootTableId();
                 if (queriedLootTableId != null) {
                     String path = queriedLootTableId.getPath().toLowerCase();
-                    if (path.startsWith("chests/") && !path.contains("village") && !path.contains("mineshaft") && !path.contains("end_city") && !path.contains("end_ship") && !path.contains("shipwreck") && !path.contains("underwater_ruin")) {
-                        double chance = path.contains("ruined_portal") ? 0.015 : 0.01;
-                        if (RANDOM.nextDouble() < chance) generatedLoot.add(new ItemStack(REFORGE_TEMPLATE.get()));
-                    }
+                    Double mapped = templateChances.get(queriedLootTableId.toString());
+                    if (mapped == null) mapped = templateChances.get(path);
+                    double chance = mapped != null ? mapped : (path.startsWith("chests/") ? defaultChestChance : 0.0);
+                    if (chance > 0.0 && RANDOM.nextDouble() < chance) generatedLoot.add(new ItemStack(REFORGE_TEMPLATE.get()));
                 }
             }
             if (!ModConfig.ENABLE_LOOT_GENERATION.get()) return generatedLoot;

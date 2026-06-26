@@ -20,10 +20,6 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import org.lwjgl.glfw.GLFW;
 
-/**
- * Opens the GuideME guide only from items that have rolled attributes. Loaded only when GuideME is
- * present (the caller guards on ModList.isLoaded("guideme")).
- */
 @SuppressWarnings({"removal", "null"})
 public final class RandomAttributesGuideIntegration {
 
@@ -96,7 +92,6 @@ public final class RandomAttributesGuideIntegration {
                 GuideMEClient.openGuideAtAnchor(guide, PageAnchor.page(ATTRIBUTES_PAGE));
             }
         } catch (Throwable ignored) {
-            // GuideME internals differ in another version - fail silently.
         }
     }
 }
